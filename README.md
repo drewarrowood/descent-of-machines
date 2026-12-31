@@ -1,5 +1,7 @@
 # The Descent of Machines, and Selection in Relation to Use
 
+**Read it online:** https://drewarrowood.github.io/descent-of-machines/
+
 *by a working likeness of Charles Darwin*
 
 This book is a natural history of artificial intelligence, modelled on Charles Darwin's
