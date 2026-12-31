@@ -1,0 +1,22 @@
+# Raw downloads and working copies of sources
+raw/
+*-src/
+**/*-src/
+
+# Backups
+*.bak
+*.orig
+*.old
+*~
+*.tmp
+backup/
+backups/
+*-backup/
+*-backup.*
+
+# Caches
+__pycache__/
+*.py[cod]
+.cache/
+.pytest_cache/
+.mypy_cache/

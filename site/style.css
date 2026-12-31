@@ -1,0 +1,319 @@
+/* The Descent of Machines, and Selection in Relation to Use — Victorian book style.
+   Shared by every page of the static edition. Self-contained: the EB Garamond
+   files in fonts/ are optional; Georgia, "Times New Roman" and serif follow. */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "EB Garamond";
+  src: url("fonts/EBGaramond-Regular.ttf") format("truetype");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f1e1;
+  --paper-deep: #efe6d0;
+  --ink: #2b2419;
+  --ink-soft: #5a4d3a;
+  --rule: #9c8660;
+  --rule-light: #cdbf9f;
+  --accent: #6b2d1f;
+  --link: #5b3a1e;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "EB Garamond", Georgia, "Times New Roman", Times, serif;
+  font-size: 1.2rem;
+  line-height: 1.62;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2.6rem 3.2rem 4rem;
+}
+
+/* ---------- running head and navigation ---------- */
+.running-head {
+  text-align: center;
+  font-variant: small-caps;
+  font-feature-settings: "smcp" 1;
+  letter-spacing: 0.12em;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule-light);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+.running-head a { color: inherit; text-decoration: none; }
+
+nav.book-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  flex-wrap: wrap;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 0.98rem;
+  border-top: 3px double var(--rule);
+  border-bottom: 3px double var(--rule);
+  padding: 0.35rem 0.2rem;
+  margin: 0 0 2.2rem;
+}
+nav.book-nav.bottom { margin: 3rem 0 0; }
+nav.book-nav a { color: var(--link); text-decoration: none; }
+nav.book-nav a:hover, nav.book-nav a:focus { text-decoration: underline; }
+nav.book-nav .nav-prev { text-align: left; flex: 1 1 30%; }
+nav.book-nav .nav-contents { text-align: center; flex: 1 1 20%; }
+nav.book-nav .nav-next { text-align: right; flex: 1 1 30%; }
+nav.book-nav .disabled { color: var(--rule-light); }
+
+/* ---------- title page ---------- */
+.title-page { text-align: center; padding-top: 1.5rem; }
+.title-page .rule-ornament {
+  color: var(--rule);
+  letter-spacing: 0.6em;
+  margin: 1.1rem 0;
+  font-size: 1rem;
+}
+.title-page h1 {
+  font-size: 2.7rem;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  margin: 0.4rem 0 0.2rem;
+  border: 0;
+}
+.title-page .subtitle {
+  font-size: 1.55rem;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  margin: 0.2rem 0 1.2rem;
+}
+.title-page .byline {
+  font-style: italic;
+  font-size: 1.2rem;
+  margin: 1.4rem 0 0.3rem;
+}
+.title-page .imprint {
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  margin-top: 2rem;
+}
+.honest-note {
+  text-align: left;
+  background: var(--paper-deep);
+  border: 1px solid var(--rule-light);
+  padding: 0.9rem 1.3rem;
+  margin: 2.2rem 0;
+  font-size: 1.02rem;
+  line-height: 1.55;
+}
+.honest-note p { margin: 0.4rem 0; text-indent: 0; }
+
+/* ---------- headings ---------- */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+  text-align: center;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.chapter h1, .chapter h2, .chapter h3 {
+  font-variant: small-caps;
+  letter-spacing: 0.07em;
+}
+h1 { font-size: 1.9rem; margin: 2.2rem 0 1rem; }
+h2 { font-size: 1.6rem; margin: 2rem 0 0.9rem; }
+h3 { font-size: 1.32rem; margin: 1.9rem 0 0.8rem; }
+h4 { font-size: 1.16rem; font-style: italic; margin: 1.6rem 0 0.7rem; }
+.chapter h1.part-heading, .chapter .part-heading {
+  font-size: 1.7rem;
+  letter-spacing: 0.16em;
+  margin-top: 0.5rem;
+}
+
+/* ---------- text ---------- */
+p { margin: 0 0 0.2rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.chapter p + p { text-indent: 1.6em; }
+.chapter h1 + p, .chapter h2 + p, .chapter h3 + p, .chapter h4 + p,
+.chapter blockquote + p, .chapter hr + p, .chapter ul + p, .chapter ol + p,
+.chapter p.summary + p { text-indent: 0; }
+
+blockquote {
+  margin: 1.1rem 1.6rem 1.3rem;
+  padding: 0 0.4rem;
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+}
+blockquote p { text-indent: 0; }
+.chapter blockquote.summary, .chapter p.summary {
+  font-size: 1.02rem;
+  text-align: center;
+  font-style: italic;
+  margin: 0.6rem 1.2rem 1.6rem;
+  color: var(--ink-soft);
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  width: 32%;
+  margin: 1.8rem auto;
+  background: var(--rule);
+}
+
+a { color: var(--link); }
+
+ul, ol { padding-left: 1.8rem; }
+li { margin: 0.25rem 0; }
+li p { text-indent: 0; }
+
+code {
+  font-family: "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--paper-deep);
+  padding: 0 0.2em;
+  overflow-wrap: anywhere;
+}
+pre { overflow-x: auto; background: var(--paper-deep); padding: 0.8rem; }
+
+/* ---------- footnotes ---------- */
+a.footnote-ref {
+  text-decoration: none;
+  font-size: 0.8em;
+  padding: 0 0.05em;
+}
+section.footnotes {
+  margin-top: 2.4rem;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+section.footnotes hr { width: 22%; margin: 1.4rem 0 1rem; }
+section.footnotes ol { padding-left: 1.6rem; }
+section.footnotes li { margin: 0.35rem 0; }
+section.footnotes li p { text-align: left; }
+a.footnote-back { text-decoration: none; margin-left: 0.3em; }
+
+/* ---------- contents ---------- */
+.contents h2, .parts h2, .apparatus h2 {
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.2rem;
+}
+.part-label {
+  text-align: center;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  margin: 1.6rem 0 0.5rem;
+  color: var(--accent);
+}
+.part-label .part-words { display: block; font-size: 0.9rem; color: var(--ink-soft); letter-spacing: 0.06em; }
+ol.toc { list-style: none; padding: 0; margin: 0; }
+ol.toc li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0.3rem 0;
+}
+ol.toc .toc-title { flex: 0 1 auto; }
+ol.toc .toc-title a { text-decoration: none; }
+ol.toc .toc-title a:hover { text-decoration: underline; }
+ol.toc .toc-dots {
+  flex: 1 1 2rem;
+  border-bottom: 1px dotted var(--rule);
+  min-width: 1.5rem;
+  transform: translateY(-0.25em);
+}
+ol.toc .toc-words {
+  flex: 0 0 auto;
+  font-variant-numeric: oldstyle-nums;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  white-space: nowrap;
+}
+ol.toc li.toc-total {
+  border-top: 1px solid var(--rule);
+  margin-top: 0.8rem;
+  padding-top: 0.4rem;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+}
+.toc-note { font-size: 0.95rem; color: var(--ink-soft); text-align: center; margin-top: 0.8rem; }
+
+.apparatus-links { text-align: center; margin-top: 2rem; font-variant: small-caps; letter-spacing: 0.08em; }
+.apparatus-links a { margin: 0 0.8rem; }
+
+/* ---------- sources and house writings ---------- */
+.sources ul, .house ul { padding-left: 1.2rem; }
+.sources li, .house li { margin: 0.55rem 0; }
+.sources li p, .house li p, .sources p, .house p { text-align: left; }
+.house blockquote { border-left: 2px solid var(--rule-light); }
+
+footer.colophon {
+  margin-top: 3rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+math { font-size: 1.05em; }
+math[display="block"] { margin: 0.8rem 0; overflow-x: auto; }
+
+/* ---------- phones ---------- */
+@media (max-width: 640px) {
+  body { font-size: 1.08rem; line-height: 1.58; }
+  .page { padding: 1.2rem 1rem 2.5rem; }
+  .title-page h1 { font-size: 2rem; }
+  .title-page .subtitle { font-size: 1.25rem; }
+  h1 { font-size: 1.55rem; }
+  h2 { font-size: 1.38rem; }
+  h3 { font-size: 1.2rem; }
+  p { text-align: left; }
+  blockquote { margin-left: 0.6rem; margin-right: 0.4rem; }
+  nav.book-nav { font-size: 0.95rem; }
+  nav.book-nav .nav-prev, nav.book-nav .nav-next, nav.book-nav .nav-contents { flex: 1 1 100%; text-align: center; }
+  ol.toc .toc-dots { display: none; }
+  ol.toc li { flex-wrap: wrap; }
+}
+
+/* ---------- print ---------- */
+@media print {
+  @page { margin: 2cm 2.2cm; }
+  body { background: #fff; color: #000; font-size: 11pt; line-height: 1.45; }
+  .page { max-width: none; padding: 0; }
+  nav.book-nav, .running-head { display: none; }
+  a { color: #000; text-decoration: none; }
+  a.footnote-ref { vertical-align: super; font-size: 0.75em; }
+  .honest-note { background: #fff; border-color: #999; }
+  h1, h2, h3, h4 { page-break-after: avoid; }
+  blockquote, li, section.footnotes li { page-break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  .title-page { page-break-after: always; }
+  footer.colophon { display: none; }
+}
